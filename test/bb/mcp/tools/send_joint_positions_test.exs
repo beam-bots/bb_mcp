@@ -24,6 +24,7 @@ defmodule BB.MCP.Tools.SendJointPositionsTest do
     @impl BB.Actuator
     def init(opts) do
       bb = Keyword.fetch!(opts, :bb)
+      BB.Safety.register(__MODULE__, robot: bb.robot, path: bb.path)
       {:ok, %{recipient: :persistent_term.get({__MODULE__, bb.robot})}}
     end
 
